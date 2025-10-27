@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warbler Database Schema</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+        }
+        .diagram {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .table {
+            border: 3px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .table-header {
+            background: #4a5568;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .column {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .column:last-child {
+            border-bottom: none;
+        }
+        .column:hover {
+            background: #f7fafc;
+        }
+        .pk {
+            background: #fef5e7;
+            border-left: 4px solid #f39c12;
+        }
+        .fk {
+            background: #ebf5fb;
+            border-left: 4px solid #3498db;
+        }
+        .badge {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+        .pk-badge {
+            background: #f39c12;
+            color: white;
+        }
+        .fk-badge {
+            background: #3498db;
+            color: white;
+        }
+        .unique-badge {
+            background: #9b59b6;
+            color: white;
+        }
+        .explanation {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid #667eea;
+            margin-top: 30px;
+        }
+        .explanation h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        .explanation h3 {
+            color: #555;
+            margin-top: 20px;
+        }
+        .explanation p, .explanation li {
+            line-height: 1.6;
+            color: #666;
+        }
+        .code {
+            background: #2d3748;
+            color: #68d391;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .relationship-arrow {
+            text-align: center;
+            color: #e74c3c;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐦 Warbler Database Schema</h1>
+        
+        <div class="diagram">
+            <!-- Users Table -->
+            <div class="table">
+                <div class="table-header">users</div>
+                <div class="column pk">
+                    <span>id</span>
+                    <span class="badge pk-badge">PK</span>
+                </div>
+                <div class="column">
+                    <span>email</span>
+                    <span class="badge unique-badge">UNIQUE</span>
+                </div>
+                <div class="column">
+                    <span>username</span>
+                    <span class="badge unique-badge">UNIQUE</span>
+                </div>
+                <div class="column">
+                    <span>image_url</span>
+                    <span></span>
+                </div>
+                <div class="column">
+                    <span>header_image_url</span>
+                    <span></span>
+                </div>
+                <div class="column">
+                    <span>bio</span>
+                    <span></span>
+                </div>
+                <div class="column">
+                    <span>location</span>
+                    <span></span>
+                </div>
+                <div class="column">
+                    <span>password</span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Messages Table -->
+            <div class="table">
+                <div class="table-header">messages</div>
+                <div class="column pk">
+                    <span>id</span>
+                    <span class="badge pk-badge">PK</span>
+                </div>
+                <div class="column">
+                    <span>text</span>
+                    <span></span>
+                </div>
+                <div class="column">
+                    <span>timestamp</span>
+                    <span></span>
+                </div>
+                <div class="column fk">
+                    <span>user_id</span>
+                    <span class="badge fk-badge">FK → users.id</span>
+                </div>
+            </div>
+
+            <!-- Follows Table (Join Table) -->
+            <div class="table">
+                <div class="table-header">follows</div>
+                <div class="column pk fk">
+                    <span>user_being_followed_id</span>
+                    <span class="badge pk-badge">PK</span>
+                    <span class="badge fk-badge">FK → users.id</span>
+                </div>
+                <div class="column pk fk">
+                    <span>user_following_id</span>
+                    <span class="badge pk-badge">PK</span>
+                    <span class="badge fk-badge">FK → users.id</span>
+                </div>
+            </div>
+
+            <!-- Likes Table (Join Table) -->
+            <div class="table">
+                <div class="table-header">likes</div>
+                <div class="column pk">
+                    <span>id</span>
+                    <span class="badge pk-badge">PK</span>
+                </div>
+                <div class="column fk">
+                    <span>user_id</span>
+                    <span class="badge fk-badge">FK → users.id</span>
+                </div>
+                <div class="column fk">
+                    <span>message_id</span>
+                    <span class="badge fk-badge">FK → messages.id</span>
+                    <span class="badge unique-badge">UNIQUE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="explanation">
+            <h2>📊 Understanding the Schema</h2>
+            
+            <h3>🔄 Why Does <span class="code">follows</span> Have Two Foreign Keys to the Same Table?</h3>
+            <p>
+                The <span class="code">follows</span> table implements a <strong>self-referential many-to-many relationship</strong>. This is a classic pattern for modeling social network connections where users can follow other users. Here's why it needs two foreign keys to <span class="code">users</span>:
+            </p>
+            <ul>
+                <li><strong><span class="code">user_being_followed_id</span></strong>: The user who is being followed (the "followee")</li>
+                <li><strong><span class="code">user_following_id</span></strong>: The user who is doing the following (the "follower")</li>
+            </ul>
+            <p>
+                <strong>Example:</strong> If Alice (id=1) follows Bob (id=2), the follows table would have a row with:
+                <br><span class="code">user_being_followed_id = 2</span> (Bob) and <span class="code">user_following_id = 1</span> (Alice)
+            </p>
+            <p>
+                Both columns form a <strong>composite primary key</strong>, ensuring that a user can only follow another user once (no duplicate follow relationships).
+            </p>
+
+            <h3>🔗 Table Relationships</h3>
+            
+            <h4>1️⃣ Users ↔ Messages (One-to-Many)</h4>
+            <ul>
+                <li>One user can have many messages</li>
+                <li>Each message belongs to one user</li>
+                <li>Accessed via: <span class="code">user.messages</span> or <span class="code">message.user</span></li>
+            </ul>
+
+            <h4>2️⃣ Users ↔ Users via Follows (Many-to-Many, Self-Referential)</h4>
+            <ul>
+                <li><span class="code">user.followers</span>: Gets all users who follow this user</li>
+                <li><span class="code">user.following</span>: Gets all users that this user follows</li>
+                <li>The <span class="code">primaryjoin</span> and <span class="code">secondaryjoin</span> conditions determine the direction of the relationship</li>
+            </ul>
+
+            <h4>3️⃣ Users ↔ Messages via Likes (Many-to-Many)</h4>
+            <ul>
+                <li>Users can like many messages</li>
+                <li>Messages can be liked by many users</li>
+                <li>Accessed via: <span class="code">user.likes</span></li>
+                <li>Note: The <span class="code">message_id</span> has a <span class="code">unique=True</span> constraint, which seems like a bug! This would prevent a message from being liked by more than one user.</li>
+            </ul>
+
+            <h3>🐛 Potential Issues Found</h3>
+            <ul>
+                <li><strong>Likes table:</strong> The <span class="code">unique=True</span> on <span class="code">message_id</span> should likely be removed. A proper likes system should use a composite unique constraint on <span class="code">(user_id, message_id)</span> to prevent duplicate likes from the same user.</li>
+                <li><strong>Message timestamp:</strong> Using <span class="code">datetime.utcnow()</span> (with parentheses) in the default will set the time when the class is defined, not when a new message is created. Should be <span class="code">datetime.utcnow</span> (without parentheses).</li>
+            </ul>
+
+            <h3>🔍 Testing with PDB</h3>
+            <p>When you hit your debugger, try these commands:</p>
+            <pre style="background: #2d3748; color: #68d391; padding: 15px; border-radius: 5px; overflow-x: auto;">
+# Get a user
+user = User.query.first()
+
+# See their messages
+user.messages
+
+# See who follows them
+user.followers
+
+# See who they follow
+user.following
+
+# See messages they've liked
+user.likes
+
+# Test the helper methods
+other_user = User.query.filter(User.id != user.id).first()
+user.is_following(other_user)
+user.is_followed_by(other_user)
+
+# Get a message and its user
+message = Message.query.first()
+message.user
+            </pre>
+        </div>
+    </div>
+</body>
+</html>
